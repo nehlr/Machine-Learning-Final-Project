@@ -190,42 +190,42 @@ HTML_PAGE = """<!DOCTYPE html>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   :root {
-    --text: #361924;
-    --muted: #78505d;
-    --peach: #ff8c69;
-    --coral: #ff6b6b;
-    --apricot: #ffb88c;
-    --glass: rgba(255, 255, 255, 0.56);
-    --glass-strong: rgba(255, 255, 255, 0.74);
-    --border: rgba(255, 255, 255, 0.82);
-    --shadow: 0 18px 45px rgba(214, 104, 83, 0.16), 0 4px 12px rgba(255, 140, 105, 0.12);
-    --gloss: inset 0 1.5px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 180, 150, 0.25);
+    --text: #6B1D3A;
+    --muted: #8E4A65;
+    --berry: #D81B60;
+    --raspberry: #E11D48;
+    --pink: #FF85A1;
+    --glass: rgba(255, 255, 255, 0.64);
+    --glass-strong: rgba(255, 255, 255, 0.80);
+    --border: rgba(255, 255, 255, 0.86);
+    --shadow: 0 20px 50px rgba(167, 65, 112, 0.14), 0 4px 14px rgba(216, 27, 96, 0.08);
+    --gloss: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 182, 206, 0.25);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body {
     min-height: 100vh;
     color: var(--text);
-    padding: 28px 24px 48px;
+    padding: 28px 24px 52px;
     line-height: 1.5;
     background:
-      radial-gradient(circle at 12% 15%, rgba(255, 182, 148, 0.75) 0%, transparent 45%),
-      radial-gradient(circle at 88% 12%, rgba(255, 154, 158, 0.65) 0%, transparent 42%),
-      radial-gradient(circle at 75% 85%, rgba(254, 207, 165, 0.8) 0%, transparent 50%),
-      radial-gradient(circle at 20% 82%, rgba(255, 214, 196, 0.85) 0%, transparent 48%),
-      linear-gradient(135deg, #fff3eb 0%, #ffe0cc 50%, #ffd0c2 100%);
+      radial-gradient(circle at 12% 14%, #FFD6E0 0%, transparent 48%),
+      radial-gradient(circle at 86% 18%, #EAD7FF 0%, transparent 46%),
+      radial-gradient(circle at 78% 85%, #FFE5D9 0%, transparent 50%),
+      radial-gradient(circle at 18% 84%, #FFD6E0 0%, transparent 46%),
+      linear-gradient(135deg, #FFF0F5 0%, #FFE5D9 52%, #EAD7FF 100%);
     background-attachment: fixed;
   }
-  .container { max-width: 1200px; margin: 0 auto; }
+  .container { max-width: 1220px; margin: 0 auto; }
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 24px;
     padding: 18px 26px;
-    border-radius: 22px;
+    border-radius: 24px;
     background: var(--glass-strong);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border);
     box-shadow: var(--shadow), var(--gloss);
   }
@@ -233,28 +233,28 @@ HTML_PAGE = """<!DOCTYPE html>
     font-size: 1.9rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #e85d56 0%, #ff8c61 55%, #f6a66d 100%);
+    background: linear-gradient(135deg, #6B1D3A 0%, #C9184A 52%, #FF758F 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .subtitle { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
   .pill-tag {
-    padding: 7px 15px;
+    padding: 7px 16px;
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 700;
-    color: #9e3b33;
-    background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,222,205,0.75) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 12px rgba(232, 93, 86, 0.12), inset 0 1px 0 #fff;
+    color: #6B1D3A;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,214,224,0.68) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 12px rgba(201, 24, 74, 0.12), inset 0 1px 0 #fff;
   }
   .grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; margin-bottom: 22px; }
   .card {
     position: relative;
     overflow: hidden;
     background: var(--glass);
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-radius: 24px;
     padding: 24px;
     border: 1px solid var(--border);
@@ -264,156 +264,252 @@ HTML_PAGE = """<!DOCTYPE html>
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 45%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 100%);
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 100%);
     pointer-events: none;
   }
-  h2 { font-size: 1.12rem; font-weight: 700; margin-bottom: 16px; color: #4a212e; position: relative; }
+  h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 14px; color: var(--text); position: relative; }
+
+  /* Quick Demo Presets */
+  .presets-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; position: relative; }
+  .preset-pill {
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #6B1D3A;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 133, 161, 0.45);
+    box-shadow: 0 3px 10px rgba(216, 27, 96, 0.08), inset 0 1px 0 #fff;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .preset-pill:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #FFD6E0, #FFE5D9);
+    border-color: #C9184A;
+    box-shadow: 0 6px 16px rgba(201, 24, 74, 0.16);
+  }
+  .preset-pill.active {
+    background: linear-gradient(135deg, #FF758F, #C9184A);
+    color: #fff;
+    border-color: transparent;
+  }
+
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: relative; }
-  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  label { display: block; font-size: 0.79rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
   select, input[type=number] {
     width: 100%;
     padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    background: rgba(255, 255, 255, 0.72);
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.76);
     color: var(--text);
     font-size: 0.9rem;
-    font-weight: 500;
-    box-shadow: inset 0 2px 5px rgba(180, 90, 70, 0.07), 0 1px 0 rgba(255,255,255,0.8);
+    font-weight: 600;
+    box-shadow: inset 0 2px 5px rgba(107, 29, 58, 0.06), 0 1px 0 rgba(255,255,255,0.85);
     outline: none;
     transition: all 0.2s ease;
   }
   select:focus, input[type=number]:focus {
-    background: rgba(255, 255, 255, 0.94);
-    border-color: #ff8c69;
-    box-shadow: 0 0 0 3px rgba(255, 140, 105, 0.25);
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #FF758F;
+    box-shadow: 0 0 0 3px rgba(255, 117, 143, 0.25);
   }
-  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; position: relative; }
-  .check-item {
+
+  /* Clickable Icon Toggle Pills */
+  .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; position: relative; }
+  .toggle-pill {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: #4f2634;
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.52);
-    border: 1px solid rgba(255, 255, 255, 0.82);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #6B1D3A;
+    padding: 9px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 3px 10px rgba(107, 29, 58, 0.06), inset 0 1px 0 #fff;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
+    user-select: none;
+    transition: all 0.18s ease;
+    margin-bottom: 0;
   }
-  .check-item:hover { background: rgba(255, 255, 255, 0.78); transform: translateY(-1px); }
-  .check-item input { accent-color: #f46b5e; width: 16px; height: 16px; cursor: pointer; }
-  button {
+  .toggle-pill input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+  .toggle-pill:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.88); }
+  .toggle-pill:has(input:checked), .toggle-pill.checked {
+    background: linear-gradient(135deg, #FFE0EA 0%, #FFD6E0 55%, #FFE5D9 100%);
+    border-color: #E11D48;
+    color: #6B1D3A;
+    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+
+  button.predict-btn {
     position: relative;
     overflow: hidden;
     margin-top: 18px;
     width: 100%;
     padding: 13px 18px;
     border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 14px;
-    background: linear-gradient(135deg, #ff7b6b 0%, #ff9a76 50%, #ffb88c 100%);
+    border-radius: 15px;
+    background: linear-gradient(135deg, #C9184A 0%, #FF4D6D 55%, #FF85A1 100%);
     color: #ffffff;
     font-weight: 800;
     font-size: 1rem;
     letter-spacing: 0.01em;
-    text-shadow: 0 1px 2px rgba(170, 50, 40, 0.25);
-    box-shadow: 0 10px 24px rgba(255, 118, 97, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
+    text-shadow: 0 1px 2px rgba(107, 29, 58, 0.3);
+    box-shadow: 0 12px 26px rgba(201, 24, 74, 0.32), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
     cursor: pointer;
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
-  button:hover {
+  button.predict-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(255, 118, 97, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
+    box-shadow: 0 16px 32px rgba(201, 24, 74, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
   }
-  button:active { transform: translateY(0); }
-  .result-box {
+  button.predict-btn:active { transform: translateY(0); }
+
+  /* Animated Semicircular Gauge */
+  .gauge-box {
     position: relative;
     text-align: center;
-    padding: 22px 18px;
-    border-radius: 20px;
-    background: linear-gradient(160deg, rgba(255,255,255,0.84) 0%, rgba(255,232,218,0.68) 100%);
-    margin-bottom: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 10px 26px rgba(220, 110, 90, 0.12), inset 0 2px 0 rgba(255,255,255,0.95);
+    padding: 18px 18px 16px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.88) 0%, rgba(255,229,217,0.55) 100%);
+    margin-bottom: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 26px rgba(167, 65, 112, 0.1), inset 0 2px 0 #fff;
+  }
+  .gauge-wrap { position: relative; width: 220px; height: 126px; margin: 0 auto; }
+  .gauge-svg { width: 100%; height: 100%; overflow: visible; }
+  .gauge-bg { fill: none; stroke: rgba(107, 29, 58, 0.1); stroke-width: 16; stroke-linecap: round; }
+  .gauge-fill {
+    fill: none;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-dasharray: 251.33;
+    stroke-dashoffset: 251.33;
+    transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.45s ease;
+  }
+  @keyframes pulseRaspberry {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(225, 29, 72, 0.45)); }
+    50% { filter: drop-shadow(0 0 16px rgba(225, 29, 72, 0.85)); }
+  }
+  .gauge-fill.pulsing { animation: pulseRaspberry 1.5s infinite ease-in-out; }
+  .gauge-center {
+    position: absolute;
+    left: 0; right: 0; bottom: 8px;
+    text-align: center;
   }
   .prob-big {
-    font-size: 3.3rem;
+    font-size: 2.35rem;
     font-weight: 900;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, #d94854 0%, #ff845f 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.1;
-    margin: 4px 0;
+    color: var(--text);
+    line-height: 1.05;
   }
   .badge {
     display: inline-block;
-    padding: 5px 16px;
+    padding: 4px 14px;
     border-radius: 999px;
     font-weight: 800;
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
-    margin-top: 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    margin-top: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.7);
   }
-  .CRITICAL { background: linear-gradient(135deg, #ff5e62, #ff3b5c); color: #fff; }
-  .HIGH { background: linear-gradient(135deg, #ff9966, #ff5e62); color: #fff; }
-  .MODERATE { background: linear-gradient(135deg, #ffd194, #ffb37b); color: #5c2618; }
-  .LOW { background: linear-gradient(135deg, #a8edea, #7ee8be); color: #0f4c3a; }
-  .meta-box {
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    font-size: 0.85rem;
-    color: var(--muted);
+  .CRITICAL { background: linear-gradient(135deg, #E11D48, #9F1239); color: #fff; }
+  .HIGH { background: linear-gradient(135deg, #FB923C, #E11D48); color: #fff; }
+  .MODERATE { background: linear-gradient(135deg, #FDBA74, #FB923C); color: #6B1D3A; }
+  .LOW { background: linear-gradient(135deg, #6EE7B7, #10B981); color: #064E3B; }
+
+  /* Horizontal Stat Badges */
+  .stat-badges {
     display: grid;
-    gap: 4px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0 14px;
+    position: relative;
   }
-  .meta-box strong { color: #4a212e; }
+  .stat-badge {
+    padding: 10px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 12px rgba(107, 29, 58, 0.06), inset 0 1px 0 #fff;
+    text-align: center;
+  }
+  .stat-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .stat-value { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+  /* SHAP-style Local Feature Drivers */
+  .drivers-wrap { margin-top: 10px; display: grid; gap: 7px; }
+  .driver-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    transition: all 0.16s ease;
+  }
+  .driver-row:hover {
+    background: rgba(255, 255, 255, 0.85);
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(107, 29, 58, 0.08);
+  }
+  .driver-name { font-weight: 700; color: var(--text); min-width: 148px; }
+  .driver-bar-bg {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(234, 215, 255, 0.6);
+    box-shadow: inset 0 1px 3px rgba(107, 29, 58, 0.1);
+    overflow: hidden;
+  }
+  .driver-pos { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FF758F, #E11D48); transition: width 0.5s ease; }
+  .driver-neg { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6EE7B7, #10B981); transition: width 0.5s ease; }
+  .driver-val { font-weight: 800; width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+
   #map {
     height: 360px;
     width: 100%;
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: inset 0 2px 8px rgba(180, 90, 70, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 2px 8px rgba(107, 29, 58, 0.1);
     z-index: 1;
   }
   .map-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .coord-pill {
-    font-size: 0.8rem; font-weight: 700; color: #8c342b;
-    padding: 5px 12px; border-radius: 999px;
-    background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.95);
+    font-size: 0.8rem; font-weight: 700; color: #6B1D3A;
+    padding: 5px 13px; border-radius: 999px;
+    background: rgba(255,255,255,0.82); border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 3px 10px rgba(107, 29, 58, 0.08);
   }
-  .drivers-wrap { margin-top: 14px; display: grid; gap: 8px; }
-  .driver-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; gap: 10px; }
-  .driver-name { font-weight: 600; color: #4a212e; min-width: 155px; }
-  .driver-bar-bg { flex: 1; height: 8px; border-radius: 999px; background: rgba(255,225,210,0.65); overflow: hidden; }
-  .driver-pos { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff7b6b, #ff4b6e); }
-  .driver-neg { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, #10b981); }
-  .driver-val { font-weight: 700; width: 48px; text-align: right; }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; position: relative; }
-  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(220, 145, 130, 0.22); }
-  th { color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(107, 29, 58, 0.1); }
+  th { color: var(--muted); font-weight: 700; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
   .bar-wrap {
-    background: rgba(255, 225, 210, 0.65);
+    background: rgba(234, 215, 255, 0.55);
     border-radius: 999px;
     height: 10px;
     width: 100%;
     overflow: hidden;
-    box-shadow: inset 0 1px 2px rgba(160, 70, 50, 0.12);
+    box-shadow: inset 0 1px 2px rgba(107, 29, 58, 0.1);
   }
   .bar-fill {
-    background: linear-gradient(90deg, #ff756b 0%, #ffb88c 100%);
+    background: linear-gradient(90deg, #FF758F 0%, #C9184A 100%);
     height: 100%;
     border-radius: 999px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
   }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header { flex-direction: column; align-items: flex-start; gap: 10px; } }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .stat-badges { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -429,6 +525,13 @@ HTML_PAGE = """<!DOCTYPE html>
   <div class="grid">
     <div class="card">
       <h2>Incident Scenario Input</h2>
+
+      <div class="presets-bar">
+        <span class="preset-pill" onclick="applyPreset('critical', this)">🌙 Night Moto + Pedestrian</span>
+        <span class="preset-pill" onclick="applyPreset('moderate', this)">🛴 Afternoon E-Scooter Fall</span>
+        <span class="preset-pill" onclick="applyPreset('low', this)">🚗 Daytime Car Fender-Bender</span>
+      </div>
+
       <div class="form-grid">
         <div>
           <label>District (Barcelona)</label>
@@ -465,35 +568,53 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
 
       <div class="checks">
-        <label class="check-item"><input type="checkbox" id="has_motorcycle" checked> Motorcycle / Moped</label>
-        <label class="check-item"><input type="checkbox" id="has_car"> Car / Taxi</label>
-        <label class="check-item"><input type="checkbox" id="has_bicycle"> Bicycle</label>
-        <label class="check-item"><input type="checkbox" id="has_vmp"> E-Scooter (VMP)</label>
-        <label class="check-item"><input type="checkbox" id="has_heavy_vehicle"> Bus / Truck / Van</label>
-        <label class="check-item"><input type="checkbox" id="is_pedestrian_cause"> Pedestrian Cause</label>
+        <label class="toggle-pill checked"><input type="checkbox" id="has_motorcycle" checked onchange="syncPill(this)"> 🏍️ Motorcycle / Moped</label>
+        <label class="toggle-pill"><input type="checkbox" id="has_car" onchange="syncPill(this)"> 🚗 Car / Taxi</label>
+        <label class="toggle-pill"><input type="checkbox" id="has_bicycle" onchange="syncPill(this)"> 🚲 Bicycle</label>
+        <label class="toggle-pill"><input type="checkbox" id="has_vmp" onchange="syncPill(this)"> 🛴 E-Scooter (VMP)</label>
+        <label class="toggle-pill"><input type="checkbox" id="has_heavy_vehicle" onchange="syncPill(this)"> 🚌 Bus / Truck / Van</label>
+        <label class="toggle-pill"><input type="checkbox" id="is_pedestrian_cause" onchange="syncPill(this)"> 🚶 Pedestrian Cause</label>
       </div>
 
-      <button onclick="runPredict()">Predict Severity Risk</button>
+      <button class="predict-btn" onclick="runPredict()">Predict Severity Risk</button>
     </div>
 
     <div class="card">
       <h2>Prediction &amp; Dispatch Guidance</h2>
-      <div class="result-box">
-        <div class="subtitle">Predicted Severe / Fatal Risk Score</div>
-        <div id="prob" class="prob-big">—%</div>
+      <div class="gauge-box">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 200 112">
+            <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100"></path>
+            <path id="gauge_arc" class="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" stroke="#10B981"></path>
+          </svg>
+          <div class="gauge-center">
+            <div id="prob" class="prob-big">—%</div>
+          </div>
+        </div>
         <div id="tier" class="badge LOW">READY</div>
       </div>
-      <p id="advice" style="margin-bottom:14px; font-size:0.93rem; font-weight:500; color:#4a212e; position:relative;">
+
+      <p id="advice" style="margin-bottom:4px; font-size:0.9rem; font-weight:600; color:#6B1D3A; position:relative;">
         Configure an incident scenario and click "Predict Severity Risk".
       </p>
-      <div class="meta-box">
-        <div><strong>Assigned Spatial Cluster:</strong> <span id="cluster">—</span></div>
-        <div><strong>Cluster Historical Severe Rate:</strong> <span id="cluster_rate">—</span></div>
-        <div><strong>Active Model:</strong> <span id="model_name">—</span></div>
+
+      <div class="stat-badges">
+        <div class="stat-badge">
+          <div class="stat-label">Spatial Cluster</div>
+          <div class="stat-value" id="cluster">—</div>
+        </div>
+        <div class="stat-badge">
+          <div class="stat-label">Cluster Rate</div>
+          <div class="stat-value" id="cluster_rate">—</div>
+        </div>
+        <div class="stat-badge">
+          <div class="stat-label">Active Model</div>
+          <div class="stat-value" id="model_name">—</div>
+        </div>
       </div>
 
-      <div style="margin-top:14px; position:relative;">
-        <div style="font-size:0.82rem; font-weight:700; color:#78505d; text-transform:uppercase; letter-spacing:0.03em;">
+      <div style="position:relative;">
+        <div style="font-size:0.78rem; font-weight:800; color:#8E4A65; text-transform:uppercase; letter-spacing:0.04em;">
           Why This Score? (Local Feature Drivers)
         </div>
         <div id="drivers_list" class="drivers-wrap"></div>
@@ -530,6 +651,74 @@ HTML_PAGE = """<!DOCTYPE html>
 <script>
 let map, userMarker, districtCoords = {};
 let selectedLat = null, selectedLon = null;
+
+function syncPill(cb) {
+  cb.parentElement.classList.toggle('checked', cb.checked);
+}
+
+function setCheckbox(id, val) {
+  const cb = document.getElementById(id);
+  cb.checked = val;
+  syncPill(cb);
+}
+
+function applyPreset(kind, el) {
+  document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  const dSel = document.getElementById('district');
+  const tSel = document.getElementById('accident_type');
+
+  if (kind === 'critical') {
+    dSel.value = 'Horta-Guinardó';
+    tSel.value = 'Atropellament';
+    document.getElementById('hour').value = 23;
+    document.getElementById('day_of_week').value = 'Dissabte';
+    document.getElementById('num_vehicles').value = 1;
+    document.getElementById('license_years').value = 3;
+    setCheckbox('has_motorcycle', true);
+    setCheckbox('has_car', false);
+    setCheckbox('has_bicycle', false);
+    setCheckbox('has_vmp', false);
+    setCheckbox('has_heavy_vehicle', false);
+    setCheckbox('is_pedestrian_cause', false);
+  } else if (kind === 'moderate') {
+    dSel.value = 'Sant Martí';
+    tSel.value = 'Caiguda (dues rodes)';
+    document.getElementById('hour').value = 17;
+    document.getElementById('day_of_week').value = 'Divendres';
+    document.getElementById('num_vehicles').value = 1;
+    document.getElementById('license_years').value = 5;
+    setCheckbox('has_motorcycle', false);
+    setCheckbox('has_car', false);
+    setCheckbox('has_bicycle', false);
+    setCheckbox('has_vmp', true);
+    setCheckbox('has_heavy_vehicle', false);
+    setCheckbox('is_pedestrian_cause', false);
+  } else {
+    dSel.value = 'Eixample';
+    tSel.value = 'Abast';
+    document.getElementById('hour').value = 11;
+    document.getElementById('day_of_week').value = 'Dimarts';
+    document.getElementById('num_vehicles').value = 2;
+    document.getElementById('license_years').value = 14;
+    setCheckbox('has_motorcycle', false);
+    setCheckbox('has_car', true);
+    setCheckbox('has_bicycle', false);
+    setCheckbox('has_vmp', false);
+    setCheckbox('has_heavy_vehicle', false);
+    setCheckbox('is_pedestrian_cause', false);
+  }
+
+  const c = districtCoords[dSel.value];
+  if (c) {
+    selectedLat = c.Latitud_WGS84;
+    selectedLon = c.Longitud_WGS84;
+    if (userMarker) userMarker.setLatLng([selectedLat, selectedLon]);
+    if (map) map.panTo([selectedLat, selectedLon]);
+  }
+  runPredict();
+}
 
 async function init() {
   const res = await fetch('/api/meta');
@@ -580,7 +769,6 @@ async function init() {
     iBody.appendChild(tr);
   });
 
-  // Initialize Leaflet Map centered on Barcelona
   if (typeof L !== 'undefined') {
     const startC = districtCoords['Eixample'] || {Latitud_WGS84: 41.3888, Longitud_WGS84: 2.1619};
     selectedLat = startC.Latitud_WGS84;
@@ -591,15 +779,14 @@ async function init() {
       maxZoom: 19
     }).addTo(map);
 
-    // Draw 15 K-Means spatial risk clusters
     (meta.results.clusters || []).forEach(c => {
       const rate = c.smoothed_severe_rate_pct;
-      const color = rate >= 3.6 ? '#e11d48' : (rate >= 2.9 ? '#ff7b6b' : '#ffb88c');
+      const color = rate >= 3.6 ? '#E11D48' : (rate >= 2.9 ? '#FF758F' : '#FB923C');
       L.circle([c.center_lat, c.center_lon], {
         radius: 650,
         color: color,
         fillColor: color,
-        fillOpacity: 0.25,
+        fillOpacity: 0.24,
         weight: 1.5
       }).bindPopup(`<strong>Cluster ${c.cluster_id}</strong><br>Train Accidents: ${c.train_count}<br>Severe Rate: <b>${rate}%</b>`).addTo(map);
     });
@@ -641,6 +828,22 @@ async function runPredict() {
     body: JSON.stringify(payload),
   });
   const out = await res.json();
+
+  // Animate semicircular SVG gauge (arc length = pi * 80 = 251.33)
+  const pct = Math.max(0, Math.min(100, out.probability_pct));
+  const arc = document.getElementById('gauge_arc');
+  const maxLen = 251.33;
+  arc.style.strokeDashoffset = maxLen * (1 - pct / 100);
+  arc.classList.remove('pulsing');
+  if (pct >= 75) {
+    arc.setAttribute('stroke', '#E11D48');
+    arc.classList.add('pulsing');
+  } else if (pct >= 35) {
+    arc.setAttribute('stroke', '#FB923C');
+  } else {
+    arc.setAttribute('stroke', '#10B981');
+  }
+
   document.getElementById('prob').textContent = out.probability_pct + '%';
   const tierEl = document.getElementById('tier');
   tierEl.textContent = out.risk_tier;
@@ -651,21 +854,20 @@ async function runPredict() {
   document.getElementById('model_name').textContent = out.model_name;
   document.getElementById('coord_pill').textContent = `Lat: ${out.lat}, Lon: ${out.lon} (Cluster ${out.spatial_cluster})`;
 
-  // Render local explainability drivers
   const dWrap = document.getElementById('drivers_list');
   dWrap.innerHTML = '';
   const allDrivers = [...(out.drivers?.positive || []), ...(out.drivers?.negative || [])];
   const maxAbs = Math.max(0.5, ...allDrivers.map(d => Math.abs(d.impact)));
   allDrivers.forEach(d => {
     const isPos = d.impact > 0;
-    const pct = Math.min(100, Math.max(6, (Math.abs(d.impact) / maxAbs) * 100));
+    const barPct = Math.min(100, Math.max(6, (Math.abs(d.impact) / maxAbs) * 100));
     const sign = isPos ? '+' : '';
     const row = document.createElement('div');
     row.className = 'driver-row';
     row.innerHTML = `
       <span class="driver-name">${d.feature}</span>
-      <div class="driver-bar-bg"><div class="${isPos ? 'driver-pos' : 'driver-neg'}" style="width:${pct}%"></div></div>
-      <span class="driver-val" style="color:${isPos ? '#d94854' : '#0f766e'}">${sign}${d.impact.toFixed(2)}</span>
+      <div class="driver-bar-bg"><div class="${isPos ? 'driver-pos' : 'driver-neg'}" style="width:${barPct}%"></div></div>
+      <span class="driver-val" style="color:${isPos ? '#E11D48' : '#059669'}">${sign}${d.impact.toFixed(2)}</span>
     `;
     dWrap.appendChild(row);
   });
