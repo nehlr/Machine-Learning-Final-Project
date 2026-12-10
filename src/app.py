@@ -190,7 +190,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FCECE3;
@@ -203,7 +203,7 @@ HTML_PAGE = """<!DOCTYPE html>
     --apricot: #FFB085;
     --mint-bg: #E3EFE8;
     --mint-fg: #4D8B6F;
-    --display: "Fraunces", Georgia, serif;
+    --display: "Instrument Serif", Georgia, serif;
     --mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
@@ -231,23 +231,31 @@ HTML_PAGE = """<!DOCTYPE html>
     align-items: flex-end;
     flex-wrap: wrap;
     gap: 16px;
-    margin-bottom: 28px;
-    padding: 8px 4px 4px;
+    margin-bottom: 24px;
+    padding: 8px 4px 20px;
     background: transparent;
     border: none;
+    border-bottom: 1px solid rgba(217, 119, 92, 0.28);
     box-shadow: none;
   }
   .brand-row { display: flex; align-items: center; gap: 12px; }
   .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); }
   h1 {
     font-family: var(--display);
-    font-size: 2.45rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
     color: var(--text);
   }
   .subtitle { color: var(--muted); font-size: 0.96rem; margin-top: 6px; font-weight: 500; }
+  .authors {
+    margin-top: 4px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: 0.01em;
+  }
   .header-tag {
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -616,6 +624,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <h1>BCN SafeRoute</h1>
       </div>
       <div class="subtitle">Barcelona Traffic Accident Severity &amp; Urban Risk Tool · Open Data BCN (2022–2025)</div>
+      <div class="authors">Nehir Karameşe, Laura Maria Galan</div>
     </div>
     <div class="header-tag">MODEL: LOGISTIC REGRESSION · 2025 HOLDOUT</div>
   </header>
