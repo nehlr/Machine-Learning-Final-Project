@@ -1,0 +1,283 @@
+{
+  "split": {
+    "train_years": "2022-2024",
+    "train_rows": 23259,
+    "train_severe": 675,
+    "train_severe_pct": 2.9,
+    "test_year": "2025",
+    "test_rows": 7741,
+    "test_severe": 252,
+    "test_severe_pct": 3.26,
+    "majority_class_accuracy": 0.9674
+  },
+  "best_model": "Logistic Regression",
+  "models": {
+    "Baseline (Dummy Stratified)": {
+      "roc_auc": 0.5006,
+      "pr_auc": 0.0326,
+      "f1": 0.0306,
+      "recall": 0.0278,
+      "precision": 0.034,
+      "specificity": 0.9734,
+      "accuracy": 0.9426,
+      "brier": 0.0574,
+      "threshold": 0.5,
+      "tp": 7,
+      "fp": 199,
+      "tn": 7290,
+      "fn": 245,
+      "cv_roc_auc": 0.4976,
+      "cv_pr_auc": 0.0289
+    },
+    "Logistic Regression": {
+      "roc_auc": 0.7902,
+      "pr_auc": 0.1852,
+      "f1": 0.1949,
+      "recall": 0.2262,
+      "precision": 0.1712,
+      "specificity": 0.9631,
+      "accuracy": 0.9392,
+      "brier": 0.2051,
+      "threshold": 0.794,
+      "tp": 57,
+      "fp": 276,
+      "tn": 7213,
+      "fn": 195,
+      "cv_roc_auc": 0.7759,
+      "cv_pr_auc": 0.1566
+    },
+    "Random Forest": {
+      "roc_auc": 0.789,
+      "pr_auc": 0.1558,
+      "f1": 0.1667,
+      "recall": 0.2222,
+      "precision": 0.1333,
+      "specificity": 0.9514,
+      "accuracy": 0.9277,
+      "brier": 0.1023,
+      "threshold": 0.532,
+      "tp": 56,
+      "fp": 364,
+      "tn": 7125,
+      "fn": 196,
+      "cv_roc_auc": 0.7792,
+      "cv_pr_auc": 0.1464
+    },
+    "HistGradientBoosting": {
+      "roc_auc": 0.7974,
+      "pr_auc": 0.1722,
+      "f1": 0.2074,
+      "recall": 0.2897,
+      "precision": 0.1615,
+      "specificity": 0.9494,
+      "accuracy": 0.9279,
+      "brier": 0.149,
+      "threshold": 0.703,
+      "tp": 73,
+      "fp": 379,
+      "tn": 7110,
+      "fn": 179,
+      "cv_roc_auc": 0.7754,
+      "cv_pr_auc": 0.167
+    }
+  },
+  "top_features": [
+    {
+      "feature": "primary_accident_type",
+      "importance": 0.14699,
+      "std": 0.0026
+    },
+    {
+      "feature": "is_static_crash",
+      "importance": 0.09539,
+      "std": 0.00414
+    },
+    {
+      "feature": "is_two_wheel_fall",
+      "importance": 0.09307,
+      "std": 0.00702
+    },
+    {
+      "feature": "has_motorcycle",
+      "importance": 0.03489,
+      "std": 0.00684
+    },
+    {
+      "feature": "is_pedestrian_hit",
+      "importance": 0.02609,
+      "std": 0.00639
+    },
+    {
+      "feature": "Nom_districte",
+      "importance": 0.01842,
+      "std": 0.00531
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.01682,
+      "std": 0.00505
+    },
+    {
+      "feature": "spatial_cluster",
+      "importance": 0.0136,
+      "std": 0.0052
+    },
+    {
+      "feature": "mean_license_years",
+      "importance": 0.01099,
+      "std": 0.00322
+    },
+    {
+      "feature": "Latitud_WGS84",
+      "importance": 0.0091,
+      "std": 0.00429
+    },
+    {
+      "feature": "has_heavy_vehicle",
+      "importance": 0.00566,
+      "std": 0.00324
+    },
+    {
+      "feature": "month_sin",
+      "importance": 0.00417,
+      "std": 0.00164
+    },
+    {
+      "feature": "is_rush_hour",
+      "importance": 0.00231,
+      "std": 0.00124
+    },
+    {
+      "feature": "has_car",
+      "importance": 0.00187,
+      "std": 0.00289
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.00137,
+      "std": 0.00073
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "center_lon": 2.14414,
+      "center_lat": 41.3665,
+      "train_count": 1472,
+      "train_severe": 39,
+      "smoothed_severe_rate_pct": 2.65
+    },
+    {
+      "cluster_id": 1,
+      "center_lon": 2.19104,
+      "center_lat": 41.38977,
+      "train_count": 1329,
+      "train_severe": 40,
+      "smoothed_severe_rate_pct": 3.01
+    },
+    {
+      "cluster_id": 2,
+      "center_lon": 2.1848,
+      "center_lat": 41.41566,
+      "train_count": 1731,
+      "train_severe": 49,
+      "smoothed_severe_rate_pct": 2.83
+    },
+    {
+      "cluster_id": 3,
+      "center_lon": 2.14987,
+      "center_lat": 41.40094,
+      "train_count": 1728,
+      "train_severe": 43,
+      "smoothed_severe_rate_pct": 2.49
+    },
+    {
+      "cluster_id": 4,
+      "center_lon": 2.13238,
+      "center_lat": 41.40682,
+      "train_count": 1362,
+      "train_severe": 32,
+      "smoothed_severe_rate_pct": 2.36
+    },
+    {
+      "cluster_id": 5,
+      "center_lon": 2.15855,
+      "center_lat": 41.38693,
+      "train_count": 3012,
+      "train_severe": 86,
+      "smoothed_severe_rate_pct": 2.86
+    },
+    {
+      "cluster_id": 6,
+      "center_lon": 2.17215,
+      "center_lat": 41.37712,
+      "train_count": 1301,
+      "train_severe": 40,
+      "smoothed_severe_rate_pct": 3.07
+    },
+    {
+      "cluster_id": 7,
+      "center_lon": 2.19506,
+      "center_lat": 41.44367,
+      "train_count": 1189,
+      "train_severe": 25,
+      "smoothed_severe_rate_pct": 2.12
+    },
+    {
+      "cluster_id": 8,
+      "center_lon": 2.20633,
+      "center_lat": 41.41026,
+      "train_count": 1344,
+      "train_severe": 51,
+      "smoothed_severe_rate_pct": 3.78
+    },
+    {
+      "cluster_id": 9,
+      "center_lon": 2.15053,
+      "center_lat": 41.42849,
+      "train_count": 1254,
+      "train_severe": 30,
+      "smoothed_severe_rate_pct": 2.4
+    },
+    {
+      "cluster_id": 10,
+      "center_lon": 2.13337,
+      "center_lat": 41.38517,
+      "train_count": 1899,
+      "train_severe": 69,
+      "smoothed_severe_rate_pct": 3.63
+    },
+    {
+      "cluster_id": 11,
+      "center_lon": 2.12779,
+      "center_lat": 41.33623,
+      "train_count": 298,
+      "train_severe": 15,
+      "smoothed_severe_rate_pct": 4.9
+    },
+    {
+      "cluster_id": 12,
+      "center_lon": 2.17487,
+      "center_lat": 41.43836,
+      "train_count": 1274,
+      "train_severe": 34,
+      "smoothed_severe_rate_pct": 2.67
+    },
+    {
+      "cluster_id": 13,
+      "center_lon": 2.17286,
+      "center_lat": 41.40083,
+      "train_count": 3188,
+      "train_severe": 92,
+      "smoothed_severe_rate_pct": 2.89
+    },
+    {
+      "cluster_id": 14,
+      "center_lon": 2.11236,
+      "center_lat": 41.39148,
+      "train_count": 878,
+      "train_severe": 30,
+      "smoothed_severe_rate_pct": 3.41
+    }
+  ]
+}

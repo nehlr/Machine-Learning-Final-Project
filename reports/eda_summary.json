@@ -1,0 +1,95 @@
+{
+  "total_rows": 31000,
+  "total_cols": 39,
+  "severe_count": 927,
+  "severe_rate_pct": 2.99,
+  "deaths_total": 67,
+  "serious_injuries_total": 907,
+  "minor_injuries_total": 34067,
+  "missing_pct_nonzero": {
+    "Num_postal": 20.09,
+    "min_license_years": 9.71,
+    "mean_license_years": 9.71,
+    "vehicle_records_count": 0.03
+  },
+  "unknown_district_count": 169,
+  "unknown_accident_type_count": 41,
+  "yearly": {
+    "2022": {
+      "total": 7999,
+      "severe": 193,
+      "severe_rate": 0.02412801600200025,
+      "severe_rate_pct": 2.41
+    },
+    "2023": {
+      "total": 7724,
+      "severe": 233,
+      "severe_rate": 0.030165717244950804,
+      "severe_rate_pct": 3.02
+    },
+    "2024": {
+      "total": 7536,
+      "severe": 249,
+      "severe_rate": 0.03304140127388535,
+      "severe_rate_pct": 3.3
+    },
+    "2025": {
+      "total": 7741,
+      "severe": 252,
+      "severe_rate": 0.03255393360031004,
+      "severe_rate_pct": 3.26
+    }
+  },
+  "district_stats": {
+    "Gràcia": {
+      "count": 1604,
+      "severe": 34,
+      "rate": 2.12
+    },
+    "Ciutat Vella": {
+      "count": 1736,
+      "severe": 51,
+      "rate": 2.94
+    },
+    "Nou Barris": {
+      "count": 1825,
+      "severe": 46,
+      "rate": 2.52
+    },
+    "Sant Andreu": {
+      "count": 2136,
+      "severe": 42,
+      "rate": 1.97
+    },
+    "Les Corts": {
+      "count": 2234,
+      "severe": 82,
+      "rate": 3.67
+    },
+    "Horta-Guinardó": {
+      "count": 2399,
+      "severe": 94,
+      "rate": 3.92
+    },
+    "Sarrià-Sant Gervasi": {
+      "count": 3337,
+      "severe": 96,
+      "rate": 2.88
+    },
+    "Sants-Montjuïc": {
+      "count": 3448,
+      "severe": 112,
+      "rate": 3.25
+    },
+    "Sant Martí": {
+      "count": 3934,
+      "severe": 126,
+      "rate": 3.2
+    },
+    "Eixample": {
+      "count": 8178,
+      "severe": 242,
+      "rate": 2.96
+    }
+  }
+}
