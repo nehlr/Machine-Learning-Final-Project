@@ -186,6 +186,8 @@ HTML_PAGE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BCN SafeRoute — Barcelona Accident Severity Data Tool</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -206,7 +208,13 @@ HTML_PAGE = """<!DOCTYPE html>
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg);
+    min-height: 100vh;
+    background-color: #DE7B6F;
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(255, 226, 200, 0.52) 0%, transparent 45%),
+      radial-gradient(circle at 86% 18%, rgba(255, 198, 178, 0.42) 0%, transparent 42%),
+      radial-gradient(circle at 50% 92%, rgba(168, 56, 46, 0.35) 0%, transparent 55%);
+    background-attachment: fixed;
     color: var(--text);
     font-family: var(--sans);
     padding: 24px 22px 48px;
@@ -221,11 +229,12 @@ HTML_PAGE = """<!DOCTYPE html>
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     padding: 18px 22px;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(96, 28, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
   .brand-row { display: flex; align-items: center; gap: 10px; }
   .brand-dot { width: 12px; height: 12px; border-radius: 3px; background: var(--terracotta); }
@@ -245,9 +254,10 @@ HTML_PAGE = """<!DOCTYPE html>
   .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 18px; margin-bottom: 18px; }
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 16px;
     padding: 20px;
+    box-shadow: 0 12px 30px rgba(96, 28, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
   .card-head {
     display: flex;
@@ -469,12 +479,13 @@ HTML_PAGE = """<!DOCTYPE html>
   }
   .kpi-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 3px;
+    box-shadow: 0 10px 24px rgba(96, 28, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
   .kpi-val {
     font-family: var(--mono);
@@ -551,25 +562,14 @@ HTML_PAGE = """<!DOCTYPE html>
   .driver-neg { height: 100%; background: var(--mint-fg); border-radius: 4px; }
   .driver-val { font-family: var(--mono); font-weight: 700; width: 50px; text-align: right; }
 
-  /* Minimalist SVG District Map */
-  .map-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; align-items: center; }
-  .bcn-svg { width: 100%; max-height: 340px; display: block; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
-  .dist-poly {
-    fill: #FFFDFB;
-    stroke: #D9BCA8;
-    stroke-width: 1.8;
-    cursor: pointer;
-    transition: fill 0.14s ease, stroke 0.14s ease;
-  }
-  .dist-poly:hover { fill: #FFEAD9; stroke: var(--terracotta); }
-  .dist-poly.active { fill: var(--apricot); stroke: var(--terracotta); stroke-width: 2.5; }
-  .dist-lbl {
-    font-family: var(--sans);
-    font-size: 9.5px;
-    font-weight: 700;
-    fill: var(--text);
-    pointer-events: none;
-    text-anchor: middle;
+  /* Real Interactive Leaflet Map */
+  .map-layout { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; align-items: stretch; }
+  #bcn_map {
+    width: 100%;
+    height: 360px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    z-index: 1;
   }
   .map-info-box {
     background: var(--bg);
@@ -758,47 +758,14 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- Minimalist Clickable SVG Map of Barcelona's 10 Districts -->
+  <!-- Real Interactive Barcelona Map -->
   <div class="card" style="margin-bottom:18px;">
     <div class="card-head">
-      <h2>Barcelona Districts Map (Click a District)</h2>
+      <h2>Barcelona Risk Map (Click Anywhere or Select a District)</h2>
       <span id="map_active_pill" class="mono" style="font-size:0.78rem; font-weight:700; color:var(--terracotta);">Selected: Eixample</span>
     </div>
     <div class="map-layout">
-      <svg class="bcn-svg" viewBox="0 0 560 340" aria-label="Barcelona 10 Districts Map">
-        <!-- Geographic schematic of Barcelona's 10 districts (West=left, East=right, North=top, Coast=bottom-right) -->
-        <polygon class="dist-poly" data-district="Sarrià-Sant Gervasi" points="35,95 165,60 205,130 140,175 45,155" onclick="selectDistrictFromMap('Sarrià-Sant Gervasi')"/>
-        <text class="dist-lbl" x="115" y="118">Sarrià-S.G.</text>
-
-        <polygon class="dist-poly" data-district="Horta-Guinardó" points="165,60 285,35 325,105 255,140 205,130" onclick="selectDistrictFromMap('Horta-Guinardó')"/>
-        <text class="dist-lbl" x="245" y="92">Horta-Guinardó</text>
-
-        <polygon class="dist-poly" data-district="Nou Barris" points="285,35 415,28 430,100 325,105" onclick="selectDistrictFromMap('Nou Barris')"/>
-        <text class="dist-lbl" x="365" y="72">Nou Barris</text>
-
-        <polygon class="dist-poly" data-district="Sant Andreu" points="325,105 430,100 475,155 390,185 335,150" onclick="selectDistrictFromMap('Sant Andreu')"/>
-        <text class="dist-lbl" x="400" y="142">Sant Andreu</text>
-
-        <polygon class="dist-poly" data-district="Les Corts" points="45,155 140,175 170,220 75,230" onclick="selectDistrictFromMap('Les Corts')"/>
-        <text class="dist-lbl" x="108" y="200">Les Corts</text>
-
-        <polygon class="dist-poly" data-district="Gràcia" points="140,175 205,130 255,140 265,185 190,195" onclick="selectDistrictFromMap('Gràcia')"/>
-        <text class="dist-lbl" x="210" y="168">Gràcia</text>
-
-        <polygon class="dist-poly" data-district="Eixample" points="170,220 190,195 265,185 335,150 355,215 245,250" onclick="selectDistrictFromMap('Eixample')"/>
-        <text class="dist-lbl" x="262" y="212">Eixample</text>
-
-        <polygon class="dist-poly" data-district="Sant Martí" points="335,150 390,185 475,155 510,235 375,265 355,215" onclick="selectDistrictFromMap('Sant Martí')"/>
-        <text class="dist-lbl" x="425" y="215">Sant Martí</text>
-
-        <polygon class="dist-poly" data-district="Ciutat Vella" points="245,250 355,215 375,265 280,290" onclick="selectDistrictFromMap('Ciutat Vella')"/>
-        <text class="dist-lbl" x="312" y="260">Ciutat Vella</text>
-
-        <polygon class="dist-poly" data-district="Sants-Montjuïc" points="75,230 170,220 245,250 280,290 165,320 65,285" onclick="selectDistrictFromMap('Sants-Montjuïc')"/>
-        <text class="dist-lbl" x="172" y="276">Sants-Montjuïc</text>
-
-        <text x="470" y="318" style="font-family:var(--mono); font-size:9px; fill:var(--muted);">MEDITERRANEAN SEA</text>
-      </svg>
+      <div id="bcn_map"></div>
 
       <div class="map-info-box">
         <div>
@@ -814,7 +781,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <div id="map_dist_rate" class="mono" style="font-size:1rem; font-weight:700; color:var(--terracotta);">—</div>
         </div>
         <div style="font-size:0.78rem; color:var(--muted);">
-          Clicking any district updates its real WGS84 coordinates, assigns its K-Means spatial cluster, and recalculates severity risk live.
+          Real OpenStreetMap of Barcelona showing the 15 K-Means spatial risk clusters (circles) and clickable district centers. Click anywhere on the map to predict at exact coordinates.
         </div>
       </div>
     </div>
@@ -845,6 +812,9 @@ HTML_PAGE = """<!DOCTYPE html>
 </div>
 
 <script>
+let map, userMarker;
+let districtMarkers = {};
+let selectedLat = null, selectedLon = null;
 let districtCoords = {};
 let districtStats = {};
 let compareEnabled = false;
@@ -882,9 +852,6 @@ function setCheckbox(id, val) {
 }
 
 function highlightDistrictMap(distName) {
-  document.querySelectorAll('.dist-poly').forEach(p => {
-    p.classList.toggle('active', p.dataset.district === distName);
-  });
   document.getElementById('map_active_pill').textContent = 'Selected: ' + distName;
   document.getElementById('map_dist_name').textContent = distName;
   const st = districtStats[distName];
@@ -892,18 +859,34 @@ function highlightDistrictMap(distName) {
     document.getElementById('map_dist_vol').textContent = st.count.toLocaleString() + ' accidents';
     document.getElementById('map_dist_rate').textContent = st.rate + '% severe';
   }
+  Object.entries(districtMarkers).forEach(([name, m]) => {
+    const isAct = name === distName;
+    m.setStyle({
+      radius: isAct ? 9 : 6,
+      fillColor: isAct ? '#E05A3A' : '#FFB085',
+      color: isAct ? '#2B1D16' : '#FFFDFB',
+      weight: isAct ? 2.5 : 1.5,
+      fillOpacity: isAct ? 0.95 : 0.8
+    });
+  });
 }
 
 function selectDistrictFromMap(distName) {
   const dSel = document.getElementById('district');
   dSel.value = distName;
+  const c = districtCoords[distName];
+  if (c) {
+    selectedLat = c.Latitud_WGS84;
+    selectedLon = c.Longitud_WGS84;
+    if (userMarker) userMarker.setLatLng([selectedLat, selectedLon]);
+    if (map) map.panTo([selectedLat, selectedLon]);
+  }
   highlightDistrictMap(distName);
   runPredict();
 }
 
 function onDistrictChange() {
-  highlightDistrictMap(document.getElementById('district').value);
-  runPredict();
+  selectDistrictFromMap(document.getElementById('district').value);
 }
 
 function toggleCompare() {
@@ -972,8 +955,7 @@ function applyPreset(kind, btn) {
   }
 
   updateHourUI();
-  highlightDistrictMap(dSel.value);
-  runPredict();
+  selectDistrictFromMap(dSel.value);
 }
 
 async function init() {
@@ -1016,6 +998,52 @@ async function init() {
   });
 
   updateHourUI();
+
+  if (typeof L !== 'undefined') {
+    const startC = districtCoords['Eixample'] || {Latitud_WGS84: 41.39218, Longitud_WGS84: 2.16412};
+    selectedLat = startC.Latitud_WGS84;
+    selectedLon = startC.Longitud_WGS84;
+    map = L.map('bcn_map').setView([selectedLat, selectedLon], 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }).addTo(map);
+
+    // 15 K-Means spatial risk clusters
+    (meta.results.clusters || []).forEach(c => {
+      const rate = c.smoothed_severe_rate_pct;
+      const color = rate >= 3.6 ? '#B8331B' : (rate >= 2.9 ? '#E05A3A' : '#FFB085');
+      L.circle([c.center_lat, c.center_lon], {
+        radius: 620,
+        color: color,
+        fillColor: color,
+        fillOpacity: 0.22,
+        weight: 1.5
+      }).bindPopup(`<strong>Cluster ${c.cluster_id}</strong><br>Train Accidents: ${c.train_count}<br>Severe Rate: <b>${rate}%</b>`).addTo(map);
+    });
+
+    // 10 clickable District center dots
+    Object.entries(districtCoords).forEach(([name, c]) => {
+      const cm = L.circleMarker([c.Latitud_WGS84, c.Longitud_WGS84], {
+        radius: 6,
+        fillColor: '#FFB085',
+        color: '#FFFDFB',
+        weight: 1.5,
+        fillOpacity: 0.85
+      }).bindTooltip(name).addTo(map);
+      cm.on('click', () => selectDistrictFromMap(name));
+      districtMarkers[name] = cm;
+    });
+
+    userMarker = L.marker([selectedLat, selectedLon]).addTo(map);
+    map.on('click', (e) => {
+      selectedLat = e.latlng.lat;
+      selectedLon = e.latlng.lng;
+      userMarker.setLatLng([selectedLat, selectedLon]);
+      runPredict();
+    });
+  }
+
   highlightDistrictMap('Eixample');
   runPredict();
 }
@@ -1035,6 +1063,10 @@ async function runPredict() {
     has_heavy_vehicle: document.getElementById('has_heavy_vehicle').checked,
     is_pedestrian_cause: document.getElementById('is_pedestrian_cause').checked,
   };
+  if (selectedLat !== null && selectedLon !== null) {
+    payload.lat = selectedLat;
+    payload.lon = selectedLon;
+  }
 
   const res = await fetch('/api/predict', {
     method: 'POST',
