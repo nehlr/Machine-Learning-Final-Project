@@ -15,13 +15,10 @@ import pandas as pd
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 BUNDLE_PATH = os.path.join(BASE_DIR, "models", "bcn_saferoute_bundle.joblib")
 RESULTS_PATH = os.path.join(BASE_DIR, "reports", "model_results.json")
-EDA_PATH = os.path.join(BASE_DIR, "reports", "eda_summary.json")
 
 BUNDLE = joblib.load(BUNDLE_PATH)
 with open(RESULTS_PATH, "r") as f:
     RESULTS = json.load(f)
-with open(EDA_PATH, "r") as f:
-    EDA_SUMMARY = json.load(f)
 
 
 def _humanize_feature(name: str) -> str:
@@ -189,6 +186,9 @@ HTML_PAGE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BCN SafeRoute — Barcelona Accident Severity Data Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FDF6F0;
@@ -201,8 +201,8 @@ HTML_PAGE = """<!DOCTYPE html>
     --apricot: #FFB085;
     --mint-bg: #E6F4EE;
     --mint-fg: #136F4A;
-    --mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -412,15 +412,87 @@ HTML_PAGE = """<!DOCTYPE html>
 
   /* Output Readout & Delta */
   .score-panel {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
     padding: 16px 18px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 12px;
     margin-bottom: 12px;
+  }
+  .score-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  /* Crisp Segmented Peach-to-Coral Risk Meter */
+  .meter-bar {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    margin-top: 14px;
+  }
+  .meter-seg {
+    height: 10px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  /* Cute Dispatch Advice Callout Banner */
+  .advice-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #FFF4EC;
+    border: 1px solid #F3CDB4;
+    margin-bottom: 12px;
+  }
+  .advice-icon {
+    font-size: 1.15rem;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+  .advice-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  /* Top 4-Card KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .kpi-lbl {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .kpi-sub {
+    font-size: 0.76rem;
+    color: var(--terracotta);
+    font-weight: 600;
   }
   .score-num { font-family: var(--mono); font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--text); }
   .tier-badge {
@@ -517,6 +589,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
   @media (max-width: 920px) {
     .grid, .map-layout, .stat-row { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -532,6 +605,29 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
     <div class="header-tag">MODEL: LOGISTIC REGRESSION · 2025 HOLDOUT</div>
   </header>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-lbl">Dataset Volume</div>
+      <div class="kpi-val">31,000</div>
+      <div class="kpi-sub">Accidents (2022–2025)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Severe / Fatal Rate</div>
+      <div class="kpi-val">2.99%</div>
+      <div class="kpi-sub">927 critical cases</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">PR-AUC Lift</div>
+      <div class="kpi-val">5.7×</div>
+      <div class="kpi-sub">0.1852 vs 0.0326 baseline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Temporal Validation</div>
+      <div class="kpi-val">2025</div>
+      <div class="kpi-sub">Holdout set (n = 7,741)</div>
+    </div>
+  </div>
 
   <div class="grid">
     <!-- Left: Interactive Controls -->
@@ -614,20 +710,31 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
 
       <div class="score-panel">
-        <div>
-          <div class="stat-lbl">Severe / Fatal Risk</div>
-          <div id="prob" class="score-num">—%</div>
-          <div id="delta_pill" class="delta-pill delta-flat">Baseline locked</div>
+        <div class="score-top">
+          <div>
+            <div class="stat-lbl">Severe / Fatal Risk</div>
+            <div id="prob" class="score-num">—%</div>
+            <div id="delta_pill" class="delta-pill delta-flat">Baseline locked</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="tier" class="tier-badge LOW">READY</div>
+            <div id="baseline_note" class="mono" style="font-size:0.74rem; color:var(--muted); margin-top:6px;"></div>
+          </div>
         </div>
-        <div style="text-align:right;">
-          <div id="tier" class="tier-badge LOW">READY</div>
-          <div id="baseline_note" class="mono" style="font-size:0.74rem; color:var(--muted); margin-top:6px;"></div>
+        <div class="meter-bar" id="meter_bar" aria-label="Risk severity meter">
+          <div class="meter-seg"></div><div class="meter-seg"></div><div class="meter-seg"></div>
+          <div class="meter-seg"></div><div class="meter-seg"></div><div class="meter-seg"></div>
+          <div class="meter-seg"></div><div class="meter-seg"></div><div class="meter-seg"></div>
+          <div class="meter-seg"></div>
         </div>
       </div>
 
-      <p id="advice" style="font-size:0.88rem; font-weight:500; color:var(--text); margin-bottom:10px;">
-        Adjust any control to update the risk prediction live.
-      </p>
+      <div id="advice_banner" class="advice-banner">
+        <span id="advice_icon" class="advice-icon">🍑</span>
+        <div id="advice" class="advice-text">
+          Adjust any control to update the risk prediction live.
+        </div>
+      </div>
 
       <div class="stat-row">
         <div class="stat-cell">
@@ -941,7 +1048,38 @@ async function runPredict() {
   const tierEl = document.getElementById('tier');
   tierEl.textContent = out.risk_tier;
   tierEl.className = 'tier-badge ' + out.risk_tier;
+
+  // Update 10-segment peach-to-coral risk meter
+  const segPalette = [
+    '#52B788', '#74C69D', '#FFD199', '#FFB085', '#FFA06B',
+    '#F58756', '#EC7147', '#E05A3A', '#CE4527', '#B8331B'
+  ];
+  const activeCount = Math.max(1, Math.min(10, Math.round(out.probability_pct / 10)));
+  document.querySelectorAll('#meter_bar .meter-seg').forEach((seg, idx) => {
+    if (idx < activeCount) {
+      seg.style.background = segPalette[idx];
+      seg.style.borderColor = segPalette[idx];
+    } else {
+      seg.style.background = 'var(--surface)';
+      seg.style.borderColor = 'var(--border)';
+    }
+  });
+
+  // Update Dispatch Advice callout banner
+  const iconMap = { CRITICAL: '🚨', HIGH: '⚠️', MODERATE: '🛡️', LOW: '✅' };
+  const banner = document.getElementById('advice_banner');
+  document.getElementById('advice_icon').textContent = iconMap[out.risk_tier] || '🍑';
   document.getElementById('advice').textContent = out.advice;
+  if (out.risk_tier === 'LOW') {
+    banner.style.background = '#EDF7F2';
+    banner.style.borderColor = '#B4DEC9';
+  } else if (out.risk_tier === 'CRITICAL') {
+    banner.style.background = '#FDECE8';
+    banner.style.borderColor = '#F3B3A8';
+  } else {
+    banner.style.background = '#FFF4EC';
+    banner.style.borderColor = '#F3CDB4';
+  }
   document.getElementById('cluster').textContent = 'Cluster ' + out.spatial_cluster;
   document.getElementById('cluster_rate').textContent = out.cluster_hist_rate_pct + '%';
   document.getElementById('coord_short').textContent = `${out.lat.toFixed(3)}, ${out.lon.toFixed(3)}`;
@@ -1003,7 +1141,6 @@ class AppHandler(BaseHTTPRequestHandler):
                     "districts": BUNDLE["districts"],
                     "accident_types": BUNDLE["accident_types"],
                     "district_coords": BUNDLE["district_coords"],
-                    "district_stats": EDA_SUMMARY.get("district_stats", {}),
                     "results": RESULTS,
                 }
             )
