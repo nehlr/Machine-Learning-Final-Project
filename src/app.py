@@ -190,74 +190,86 @@ HTML_PAGE = """<!DOCTYPE html>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FDF6F0;
-    --card: #FFFDFB;
-    --surface: #FAF0E6;
-    --border: #F0D9C8;
-    --text: #2B1D16;
-    --muted: #7A5C4D;
+    --bg: #FCECE3;
+    --card: rgba(255, 246, 240, 0.78);
+    --surface: #F7DFD2;
+    --border: rgba(217, 119, 92, 0.22);
+    --text: #2D1814;
+    --muted: #6E4A42;
     --terracotta: #E05A3A;
     --apricot: #FFB085;
-    --mint-bg: #E6F4EE;
-    --mint-fg: #136F4A;
+    --mint-bg: #E3EFE8;
+    --mint-fg: #4D8B6F;
+    --display: "Fraunces", Georgia, serif;
     --mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     min-height: 100vh;
-    background-color: #DE7B6F;
+    background-color: #FAD8C8;
     background-image:
-      radial-gradient(circle at 14% 12%, rgba(255, 226, 200, 0.52) 0%, transparent 45%),
-      radial-gradient(circle at 86% 18%, rgba(255, 198, 178, 0.42) 0%, transparent 42%),
-      radial-gradient(circle at 50% 92%, rgba(168, 56, 46, 0.35) 0%, transparent 55%);
+      radial-gradient(circle at 15% 10%, rgba(255, 241, 230, 0.65) 0%, transparent 48%),
+      radial-gradient(circle at 85% 20%, rgba(255, 210, 190, 0.5) 0%, transparent 45%),
+      linear-gradient(160deg, #FAD8C8 0%, #F7C6B4 100%);
     background-attachment: fixed;
     color: var(--text);
     font-family: var(--sans);
-    padding: 24px 22px 48px;
+    padding: 36px 24px 56px;
     line-height: 1.5;
   }
   .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .container { max-width: 1220px; margin: 0 auto; }
 
+  /* Unboxed Editorial Header */
   header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding: 18px 22px;
-    background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(96, 28, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    gap: 16px;
+    margin-bottom: 28px;
+    padding: 8px 4px 4px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
-  .brand-row { display: flex; align-items: center; gap: 10px; }
-  .brand-dot { width: 12px; height: 12px; border-radius: 3px; background: var(--terracotta); }
-  h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-  .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); }
+  h1 {
+    font-family: var(--display);
+    font-size: 2.45rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--text);
+  }
+  .subtitle { color: var(--muted); font-size: 0.96rem; margin-top: 6px; font-weight: 500; }
   .header-tag {
     font-family: var(--mono);
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--muted);
-    background: var(--surface);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text);
+    background: rgba(255, 246, 240, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border);
-    padding: 5px 11px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
   }
 
   .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 18px; margin-bottom: 18px; }
   .card {
     background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 12px 30px rgba(96, 28, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(138, 62, 44, 0.07);
   }
   .card-head {
     display: flex;
@@ -311,7 +323,7 @@ HTML_PAGE = """<!DOCTYPE html>
     font-weight: 600;
     outline: none;
   }
-  select:focus, input[type=number]:focus { border-color: var(--terracotta); background: #FFFDFB; }
+  select:focus, input[type=number]:focus { border-color: var(--terracotta); background: #FFF8F4; }
 
   /* 24-Hour Visual Slider */
   .hour-box {
@@ -382,9 +394,9 @@ HTML_PAGE = """<!DOCTYPE html>
   .chip:hover { background: var(--surface); }
   .chip:active { transform: translateY(1px); border-bottom-width: 1px; }
   .chip.active {
-    background: #FFF0E8;
+    background: #FDE2D4;
     border-color: var(--terracotta);
-    color: #9A3018;
+    color: var(--text);
   }
 
   /* Compare Scenario Toggle */
@@ -479,13 +491,15 @@ HTML_PAGE = """<!DOCTYPE html>
   }
   .kpi-card {
     background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    border-radius: 14px;
-    padding: 14px 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 18px;
     display: flex;
     flex-direction: column;
     gap: 3px;
-    box-shadow: 0 10px 24px rgba(96, 28, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 18px rgba(138, 62, 44, 0.06);
   }
   .kpi-val {
     font-family: var(--mono);
@@ -1083,8 +1097,8 @@ async function runPredict() {
 
   // Update 10-segment peach-to-coral risk meter
   const segPalette = [
-    '#52B788', '#74C69D', '#FFD199', '#FFB085', '#FFA06B',
-    '#F58756', '#EC7147', '#E05A3A', '#CE4527', '#B8331B'
+    '#4D8B6F', '#6DA489', '#F5C49E', '#FFB085', '#FA9C6D',
+    '#F08458', '#E86E46', '#E05A3A', '#CC4729', '#B33519'
   ];
   const activeCount = Math.max(1, Math.min(10, Math.round(out.probability_pct / 10)));
   document.querySelectorAll('#meter_bar .meter-seg').forEach((seg, idx) => {
@@ -1103,14 +1117,14 @@ async function runPredict() {
   document.getElementById('advice_icon').textContent = iconMap[out.risk_tier] || '🍑';
   document.getElementById('advice').textContent = out.advice;
   if (out.risk_tier === 'LOW') {
-    banner.style.background = '#EDF7F2';
-    banner.style.borderColor = '#B4DEC9';
+    banner.style.background = '#E3EFE8';
+    banner.style.borderColor = 'rgba(77, 139, 111, 0.35)';
   } else if (out.risk_tier === 'CRITICAL') {
-    banner.style.background = '#FDECE8';
-    banner.style.borderColor = '#F3B3A8';
+    banner.style.background = '#FBE2DB';
+    banner.style.borderColor = 'rgba(224, 90, 58, 0.45)';
   } else {
-    banner.style.background = '#FFF4EC';
-    banner.style.borderColor = '#F3CDB4';
+    banner.style.background = '#FCECE3';
+    banner.style.borderColor = 'var(--border)';
   }
   document.getElementById('cluster').textContent = 'Cluster ' + out.spatial_cluster;
   document.getElementById('cluster_rate').textContent = out.cluster_hist_rate_pct + '%';
@@ -1145,7 +1159,7 @@ async function runPredict() {
     row.innerHTML = `
       <span class="driver-name">${d.feature}</span>
       <div class="driver-track"><div class="${isPos ? 'driver-pos' : 'driver-neg'}" style="width:${barPct}%"></div></div>
-      <span class="driver-val" style="color:${isPos ? '#E05A3A' : '#136F4A'}">${sign}${d.impact.toFixed(2)}</span>
+      <span class="driver-val" style="color:${isPos ? '#E05A3A' : '#4D8B6F'}">${sign}${d.impact.toFixed(2)}</span>
     `;
     dWrap.appendChild(row);
   });
